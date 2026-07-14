@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>CPC 26 — Questão Comentada</title>
+  <style>
+    :root{
+      --azul:#0b1f3a;
+      --azul2:#173b6d;
+      --laranja:#ef7d22;
+      --amarelo:#ffd54a;
+      --verde:#1f9d62;
+      --vermelho:#d64545;
+      --branco:#fff;
+      --cinza:#eef3f8;
+      --texto:#142033;
+      --sombra:0 12px 30px rgba(0,0,0,.16);
+    }
+
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+    html,body{
+      margin:0;
+      min-height:100%;
+      font-family:Arial,Helvetica,sans-serif;
+      background:
+        radial-gradient(circle at top right,rgba(239,125,34,.18),transparent 28%),
+        linear-gradient(160deg,var(--azul),#061426 65%);
+      color:var(--texto);
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:14px;
+    }
+
+    .app{width:100%;max-width:540px}
+
+    .topo{
+      color:#fff;
+      text-align:center;
+      margin-bottom:12px;
+    }
+
+    .marca{
+      display:inline-block;
+      background:var(--laranja);
+      color:#fff;
+      font-weight:900;
+      padding:7px 13px;
+      border-radius:999px;
+      font-size:.82rem;
+      margin-bottom:8px;
+    }
+
+    .topo h1{
+      margin:0;
+      font-size:1.42rem;
+      line-height:1.15;
+    }
+
+    .topo p{
+      margin:6px 0 0;
+      opacity:.9;
+      font-size:.9rem;
+    }
+
+    .card{
+      background:var(--branco);
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:var(--sombra);
+    }
+
+    .faixa{
+      background:linear-gradient(90deg,var(--azul2),var(--azul));
+      color:#fff;
+      padding:14px 18px;
+      font-weight:800;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+
+    .faixa span:last-child{
+      background:rgba(255,255,255,.14);
+      padding:5px 9px;
+      border-radius:999px;
+      font-size:.78rem;
+      white-space:nowrap;
+    }
+
+    .conteudo{padding:20px 17px 18px}
+    .tela{display:none}
+    .tela.ativa{display:block}
+
+    .bloqueio{text-align:center}
+
+    .cadeado{
+      width:76px;
+      height:76px;
+      margin:0 auto 12px;
+      border-radius:50%;
+      background:#eef4fb;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:2.2rem;
+    }
+
+    .bloqueio h2{
+      margin:0 0 8px;
+      color:var(--azul);
+    }
+
+    .bloqueio p{
+      margin:0 0 16px;
+      color:#526175;
+      line-height:1.45;
+    }
+
+    .campo{
+      text-align:left;
+      margin-bottom:12px;
+    }
+
+    .campo label{
+      display:block;
+      margin-bottom:6px;
+      font-weight:800;
+      color:var(--azul);
+    }
+
+    .campo input{
+      width:100%;
+      border:2px solid #dbe4ee;
+      border-radius:13px;
+      padding:14px;
+      font-size:1rem;
+      outline:none;
+    }
+
+    .campo input:focus{
+      border-color:var(--azul2);
+      box-shadow:0 0 0 3px rgba(23,59,109,.12);
+    }
+
+    .aviso{
+      background:#fff8d9;
+      border:1px solid #f0d56a;
+      color:#5f4a00;
+      border-radius:12px;
+      padding:11px;
+      font-size:.86rem;
+      line-height:1.4;
+      text-align:left;
+      margin-bottom:14px;
+    }
+
+    .banca{
+      display:inline-block;
+      background:#fff0e4;
+      color:#b8560d;
+      border:1px solid #f2b27d;
+      border-radius:10px;
+      padding:7px 10px;
+      margin-bottom:13px;
+      font-size:.86rem;
+      font-weight:900;
+    }
+
+    .enunciado{
+      font-size:1rem;
+      line-height:1.55;
+      font-weight:700;
+      margin-bottom:17px;
+    }
+
+    .itens{
+      background:#f7f9fc;
+      border-radius:14px;
+      padding:13px;
+      margin:12px 0 16px;
+      line-height:1.5;
+      font-weight:700;
+    }
+
+    .alternativas{
+      display:grid;
+      gap:11px;
+    }
+
+    .alternativa{
+      width:100%;
+      border:2px solid #dbe4ee;
+      background:#f9fbfd;
+      color:var(--texto);
+      border-radius:15px;
+      padding:14px;
+      display:flex;
+      gap:11px;
+      align-items:flex-start;
+      text-align:left;
+      font-size:.98rem;
+      line-height:1.4;
+      font-weight:700;
+      cursor:pointer;
+      transition:.18s ease;
+    }
+
+    .alternativa:active{transform:scale(.985)}
+
+    .letra{
+      width:32px;
+      height:32px;
+      min-width:32px;
+      border-radius:50%;
+      background:var(--azul);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+    }
+
+    .alternativa.selecionada{
+      border-color:var(--azul2);
+      background:#edf4ff;
+    }
+
+    .alternativa.correta{
+      border-color:var(--verde);
+      background:#e9f8f0;
+    }
+
+    .alternativa.errada{
+      border-color:var(--vermelho);
+      background:#fff0f0;
+    }
+
+    .acoes{
+      display:flex;
+      gap:10px;
+      margin-top:17px;
+      flex-wrap:wrap;
+    }
+
+    button.acao,a.acao{
+      flex:1;
+      min-width:140px;
+      border:none;
+      border-radius:14px;
+      padding:14px 12px;
+      font-size:1rem;
+      font-weight:900;
+      cursor:pointer;
+      text-decoration:none;
+      text-align:center;
+    }
+
+    .confirmar{background:var(--amarelo);color:var(--azul)}
+    .confirmar:disabled{opacity:.45;cursor:not-allowed}
+    .secundario{background:#e8eef5;color:var(--azul)}
+    .whatsapp{background:#25d366;color:#fff}
+
+    .resultado{
+      text-align:center;
+      border-radius:18px;
+      padding:20px 15px;
+      margin-bottom:16px;
+    }
+
+    .resultado.acertou{
+      background:#e9f8f0;
+      border:2px solid var(--verde);
+      color:#11653f;
+    }
+
+    .resultado.errou{
+      background:#fff0f0;
+      border:2px solid var(--vermelho);
+      color:#9b2525;
+    }
+
+    .icone{font-size:3rem;margin-bottom:6px}
+
+    .resultado h2{
+      margin:0 0 7px;
+      font-size:1.4rem;
+    }
+
+    .resultado p{
+      margin:4px 0;
+      line-height:1.4;
+      font-weight:700;
+    }
+
+    .resumo{
+      background:var(--cinza);
+      border-radius:14px;
+      padding:14px;
+      margin-bottom:14px;
+      line-height:1.55;
+    }
+
+    .comentario h2{
+      margin:0 0 12px;
+      color:var(--azul);
+      font-size:1.35rem;
+    }
+
+    .gabarito{
+      background:linear-gradient(90deg,#157a4b,var(--verde));
+      color:#fff;
+      border-radius:15px;
+      padding:14px;
+      text-align:center;
+      font-size:1.05rem;
+      font-weight:900;
+      margin-bottom:16px;
+    }
+
+    .bloco{
+      background:var(--cinza);
+      border-left:5px solid var(--azul2);
+      border-radius:12px;
+      padding:14px;
+      margin-bottom:12px;
+      line-height:1.5;
+      font-size:.96rem;
+    }
+
+    .bloco strong{color:var(--azul)}
+
+    .macete{
+      background:#fff8d9;
+      border:1px solid #f0d56a;
+      border-radius:14px;
+      padding:14px;
+      line-height:1.55;
+      font-weight:800;
+      color:#5f4a00;
+    }
+
+    .rodape{
+      color:#fff;
+      text-align:center;
+      font-size:.8rem;
+      opacity:.8;
+      margin-top:12px;
+    }
+
+    @media(max-width:380px){
+      .enunciado{font-size:.95rem}
+      .alternativa{font-size:.91rem;padding:12px}
+      .conteudo{padding:17px 13px}
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header class="topo">
+      <div class="marca">TREINAMENTO PESADO</div>
+      <h1>Curso de Contabilidade<br>Professor Moreira</h1>
+      <p>CPC 26 — Apresentação das Demonstrações Contábeis</p>
+    </header>
+
+    <section class="card">
+      <div class="faixa">
+        <span>Divulgações obrigatórias</span>
+        <span>Questão 1 de 1</span>
+      </div>
+
+      <div id="telaInicial" class="tela ativa">
+        <div class="conteudo bloqueio">
+          <div class="cadeado">🔒</div>
+          <h2>Acesso bloqueado</h2>
+          <p>Preencha corretamente seus dados para liberar a questão.</p>
+
+          <div class="campo">
+            <label for="nomeAluno">Nome completo</label>
+            <input id="nomeAluno" type="text" autocomplete="name" placeholder="Digite seu nome completo">
+          </div>
+
+          <div class="campo">
+            <label for="whatsAluno">WhatsApp</label>
+            <input id="whatsAluno" type="tel" inputmode="numeric" autocomplete="tel" placeholder="DDD + número" maxlength="13">
+          </div>
+
+          <div class="aviso">
+            O resultado somente será enviado ao professor quando você tocar no botão “Enviar resultado” ao final.
+          </div>
+
+          <button id="btnLiberar" class="acao confirmar" disabled>LIBERAR QUESTÃO</button>
+        </div>
+      </div>
+
+      <div id="telaQuestao" class="tela">
+        <div class="conteudo">
+          <div class="banca">FGV — Auditor do Estado — CGE/SC — 2023</div>
+
+          <div class="enunciado">
+            De acordo com o Pronunciamento Técnico CPC 26 (R1) — Apresentação das Demonstrações Contábeis, a entidade deve divulgar algumas informações que não tenham sido divulgadas em outro local entre as informações publicadas com as demonstrações contábeis.
+            <br><br>
+            Avalie se tais informações incluem:
+          </div>
+
+          <div class="itens">
+            <strong>I.</strong> O domicílio e a forma jurídica da entidade, o seu país de registro e o endereço da sede registrada ou o local principal dos negócios.
+            <br><br>
+            <strong>II.</strong> A descrição da natureza das operações da entidade e das suas principais atividades.
+            <br><br>
+            <strong>III.</strong> O nome da entidade controladora e da entidade controladora do grupo em última instância.
+          </div>
+
+          <div class="enunciado">Está correto o que se afirma em:</div>
+
+          <div class="alternativas">
+            <button class="alternativa" data-opcao="A">
+              <span class="letra">A</span>
+              <span>I, somente.</span>
+            </button>
+
+            <button class="alternativa" data-opcao="B">
+              <span class="letra">B</span>
+              <span>I e II, somente.</span>
+            </button>
+
+            <button class="alternativa" data-opcao="C">
+              <span class="letra">C</span>
+              <span>I e III, somente.</span>
+            </button>
+
+            <button class="alternativa" data-opcao="D">
+              <span class="letra">D</span>
+              <span>II e III, somente.</span>
+            </button>
+
+            <button class="alternativa" data-opcao="E">
+              <span class="letra">E</span>
+              <span>I, II e III.</span>
+            </button>
+          </div>
+
+          <div class="acoes">
+            <button id="btnConfirmar" class="acao confirmar" disabled>CONFIRMAR RESPOSTA</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="telaFinal" class="tela">
+        <div class="conteudo">
+          <div id="caixaResultado" class="resultado">
+            <div id="iconeResultado" class="icone"></div>
+            <h2 id="tituloResultado"></h2>
+            <p id="textoResultado"></p>
+          </div>
+
+          <div class="resumo">
+            <strong>Aluno:</strong> <span id="resNome"></span><br>
+            <strong>Resposta marcada:</strong> <span id="resMarcada"></span><br>
+            <strong>Gabarito correto:</strong> E — I, II e III.
+          </div>
+
+          <div class="comentario">
+            <h2>Resolução Comentada</h2>
+
+            <div class="gabarito">
+              Gabarito: E — I, II e III
+            </div>
+
+            <div class="bloco">
+              <strong>Afirmativa I — Correta:</strong><br>
+              O CPC 26 exige a divulgação do domicílio, da forma jurídica, do país de registro e do endereço da sede registrada ou do principal local dos negócios.
+            </div>
+
+            <div class="bloco">
+              <strong>Afirmativa II — Correta:</strong><br>
+              Também deve ser divulgada a descrição da natureza das operações da entidade e de suas principais atividades.
+            </div>
+
+            <div class="bloco">
+              <strong>Afirmativa III — Correta:</strong><br>
+              A entidade deve informar o nome de sua controladora e da controladora do grupo em última instância.
+            </div>
+
+            <div class="bloco">
+              <strong>Conclusão:</strong><br>
+              As três afirmativas reproduzem as divulgações previstas no item 138 do CPC 26.
+            </div>
+
+            <div class="macete">
+              CHAVE DA APROVAÇÃO:<br><br>
+              Quem é a empresa → domicílio, forma jurídica e país.<br>
+              O que ela faz → natureza das operações e atividades.<br>
+              Quem controla → controladora e controladora final.<br><br>
+              Macete: <strong>Quem é — O que faz — Quem controla.</strong>
+            </div>
+          </div>
+
+          <div class="acoes">
+            <a id="btnWhatsApp" class="acao whatsapp" href="#" target="_blank" rel="noopener">ENVIAR RESULTADO</a>
+            <button id="btnReiniciar" class="acao secundario">REINICIAR</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="rodape">Curso de Contabilidade Professor Moreira</div>
+  </main>
+
+  <script>
+    const GABARITO = 'E';
+    const WHATSAPP_PROFESSOR = '5561985323574';
+
+    const telaInicial = document.getElementById('telaInicial');
+    const telaQuestao = document.getElementById('telaQuestao');
+    const telaFinal = document.getElementById('telaFinal');
+
+    const nomeAluno = document.getElementById('nomeAluno');
+    const whatsAluno = document.getElementById('whatsAluno');
+    const btnLiberar = document.getElementById('btnLiberar');
+    const btnConfirmar = document.getElementById('btnConfirmar');
+    const btnReiniciar = document.getElementById('btnReiniciar');
+    const btnWhatsApp = document.getElementById('btnWhatsApp');
+    const alternativas = document.querySelectorAll('.alternativa');
+
+    let selecionada = null;
+
+    function mostrarTela(tela){
+      document.querySelectorAll('.tela').forEach(item => item.classList.remove('ativa'));
+      tela.classList.add('ativa');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function somenteNumeros(valor){
+      return valor.replace(/\D/g,'');
+    }
+
+    function validarCadastro(){
+      const nomeValido = nomeAluno.value.trim().length >= 5;
+      const telefone = somenteNumeros(whatsAluno.value);
+      const telefoneValido = telefone.length >= 10 && telefone.length <= 13;
+      btnLiberar.disabled = !(nomeValido && telefoneValido);
+    }
+
+    nomeAluno.addEventListener('input',validarCadastro);
+
+    whatsAluno.addEventListener('input',()=>{
+      whatsAluno.value = somenteNumeros(whatsAluno.value).slice(0,13);
+      validarCadastro();
+    });
+
+    btnLiberar.addEventListener('click',()=>{
+      if(!btnLiberar.disabled) mostrarTela(telaQuestao);
+    });
+
+    alternativas.forEach(botao=>{
+      botao.addEventListener('click',()=>{
+        alternativas.forEach(item=>item.classList.remove('selecionada'));
+        botao.classList.add('selecionada');
+        selecionada = botao.dataset.opcao;
+        btnConfirmar.disabled = false;
+      });
+    });
+
+    btnConfirmar.addEventListener('click',()=>{
+      if(!selecionada) return;
+
+      const acertou = selecionada === GABARITO;
+      const caixa = document.getElementById('caixaResultado');
+      const titulo = document.getElementById('tituloResultado');
+      const texto = document.getElementById('textoResultado');
+      const icone = document.getElementById('iconeResultado');
+
+      alternativas.forEach(botao=>{
+        botao.classList.remove('correta','errada');
+        if(botao.dataset.opcao === GABARITO) botao.classList.add('correta');
+        if(botao.dataset.opcao === selecionada && !acertou) botao.classList.add('errada');
+      });
+
+      caixa.className = 'resultado ' + (acertou ? 'acertou' : 'errou');
+      icone.textContent = acertou ? '✅' : '❌';
+      titulo.textContent = acertou ? 'PARABÉNS! VOCÊ ACERTOU!' : 'ATENÇÃO! VOCÊ ERROU.';
+      texto.textContent = acertou
+        ? 'Você marcou a alternativa E, que está correta.'
+        : 'Você marcou a alternativa ' + selecionada + ', mas o gabarito correto é a alternativa E.';
+
+      document.getElementById('resNome').textContent = nomeAluno.value.trim();
+      document.getElementById('resMarcada').textContent = selecionada;
+
+      const status = acertou ? 'ACERTOU ✅' : 'ERROU ❌';
+      const mensagem =
+        'RESULTADO DA QUESTÃO — CPC 26\n\n' +
+        'Aluno: ' + nomeAluno.value.trim() + '\n' +
+        'WhatsApp do aluno: ' + somenteNumeros(whatsAluno.value) + '\n' +
+        'Banca: FGV — Auditor do Estado — CGE/SC — 2023\n' +
+        'Resposta marcada: ' + selecionada + '\n' +
+        'Gabarito: E\n' +
+        'Resultado: ' + status;
+
+      btnWhatsApp.href =
+        'https://wa.me/' + WHATSAPP_PROFESSOR +
+        '?text=' + encodeURIComponent(mensagem);
+
+      mostrarTela(telaFinal);
+    });
+
+    btnReiniciar.addEventListener('click',()=>{
+      selecionada = null;
+      nomeAluno.value = '';
+      whatsAluno.value = '';
+      btnLiberar.disabled = true;
+      btnConfirmar.disabled = true;
+
+      alternativas.forEach(botao=>{
+        botao.classList.remove('selecionada','correta','errada');
+      });
+
+      mostrarTela(telaInicial);
+    });
+  </script>
+</body>
+</html>
